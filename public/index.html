@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NKPay — API Pix Completa</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">NK<span class="logo-accent">Pay</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#features">Funcionalidades</a>
+        <a href="#how-it-works">Como Funciona</a>
+        <a href="#docs">Documentação</a>
+        <a href="dashboard.html" class="btn btn-sm btn-outline">Entrar no Painel</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="badge">🚀 API Pix para desenvolvedores</div>
+      <h1>Pagamentos Pix<br><span class="gradient-text">simplificados</span></h1>
+      <p class="hero-subtitle">
+        Envie, receba e gerencie Pix com uma API poderosa.
+        QR Code, Copia e Cola, pagamentos automáticos e webhooks em uma solução completa.
+      </p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-lg">Começar Agora</a>
+        <a href="#docs" class="btn btn-ghost btn-lg">Ver Documentação →</a>
+      </div>
+      <div class="hero-code">
+        <div class="code-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="code-title">Exemplo rápido</span>
+        </div>
+        <pre><code><span class="code-comment">// Criar uma cobrança Pix</span>
+<span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">'/pix/charge'</span>, {
+  method: <span class="code-string">'POST'</span>,
+  headers: { <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span> },
+  body: JSON.stringify({
+    pixKey: <span class="code-string">'seu@email.com'</span>,
+    amount: <span class="code-number">99.90</span>,
+    description: <span class="code-string">'Pedido #1234'</span>
+  })
+});
+
+<span class="code-keyword">const</span> { data } = <span class="code-keyword">await</span> response.json();
+console.log(data.qrCode);  <span class="code-comment">// QR Code em Base64</span>
+console.log(data.payload);  <span class="code-comment">// Copia e Cola</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ─── -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">Tudo que você precisa</h2>
+      <p class="section-subtitle">Funcionalidades completas para integrar Pix na sua aplicação</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>QR Code Pix</h3>
+          <p>Gere QR Codes em segundos nos formatos Data URL, SVG ou PNG. Pronto para qualquer app bancário.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Copia e Cola</h3>
+          <p>Gere o payload EMV TLV no padrão BR Code do BACEN. Funciona em qualquer app de banco.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💸</div>
+          <h3>Enviar Pix</h3>
+          <p>Transferências imediata com integração OpenPix. Envie Pix para qualquer chave.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔁</div>
+          <h3>Pix Automático</h3>
+          <p>Cobranças recorrentes com frequência diária, semanal, mensal ou anual. Sem complicação.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Webhooks</h3>
+          <p>Receba notificações em tempo real quando um pagamento for confirmado. Integração completa.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗄️</div>
+          <h3>Banco de Dados</h3>
+          <p>PostgreSQL com Prisma ORM. Todas as transações persistidas e consultáveis.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧪</div>
+          <h3>Sandbox</h3>
+          <p>Teste tudo com o sandbox do OpenPix antes de ir para produção. Sem mover dinheiro real.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔑</div>
+          <h3>Validação de Chaves</h3>
+          <p>Validação completa para CPF, CNPJ, email, telefone e chave aleatória.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">Como funciona</h2>
+      <p class="section-subtitle">3 passos para começar a receber pagamentos Pix</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Crie sua conta OpenPix</h3>
+          <p>Cadastre-se gratuitamente no OpenPix e gere sua Application ID no painel.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Configure a API</h3>
+          <p>Instale o NKPay, configure sua chave Pix e a Application ID do OpenPix.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Comece a receber</h3>
+          <p>Crie cobranças, gere QR Codes e receba pagamentos via webhook.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DOCS PREVIEW ─── -->
+  <section id="docs" class="docs-preview">
+    <div class="container">
+      <h2 class="section-title">Documentação Completa</h2>
+      <p class="section-subtitle">Endpoints detalhados com exemplos de uso</p>
+      <div class="endpoints-grid">
+        <div class="endpoint-card">
+          <span class="method post">POST</span>
+          <code>/pix/charge</code>
+          <p>Criar cobrança Pix</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method post">POST</span>
+          <code>/pix/payload</code>
+          <p>Gerar Copia e Cola</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method post">POST</span>
+          <code>/pix/qrcode</code>
+          <p>Gerar QR Code</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method post">POST</span>
+          <code>/pix/send</code>
+          <p>Enviar Pix</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method get">GET</span>
+          <code>/pix/transactions</code>
+          <p>Listar transações</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method post">POST</span>
+          <code>/pix/webhook</code>
+          <p>Receber webhook</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method post">POST</span>
+          <code>/pix/auto-payment</code>
+          <p>Pix automático</p>
+        </div>
+        <div class="endpoint-card">
+          <span class="method get">GET</span>
+          <code>/pix/validate-key</code>
+          <p>Validar chave Pix</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Pronto para começar?</h2>
+      <p>Crie sua conta gratuita e comece a integrar Pix hoje mesmo.</p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg">Criar Conta Grátis</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">NK<span class="logo-accent">Pay</span></span>
+        <p>API Pix para desenvolvedores brasileiros.</p>
+      </div>
+      <div class="footer-links">
+        <a href="dashboard.html">Painel</a>
+        <a href="#docs">Documentação</a>
+        <a href="https://openpix.com.br" target="_blank">OpenPix</a>
+      </div>
+      <p class="footer-copy">© 2026 NKPay. Feito com ♥ no Brasil.</p>
+    </div>
+  </footer>
+</body>
+</html>

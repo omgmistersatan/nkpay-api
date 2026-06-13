@@ -1,0 +1,32 @@
+{
+  "name": "nkpay-api",
+  "version": "1.0.0",
+  "description": "API Pix completa - envio, recebimento, QR Code, Copia e Cola, webhooks",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [
+    "pix",
+    "qrcode",
+    "brazil",
+    "payment",
+    "api"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^7.8.0",
+    "axios": "^1.17.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "https-client": "^1.4.7",
+    "mercadopago": "^3.1.0",
+    "prisma": "^7.8.0",
+    "qrcode": "^1.5.4",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.2"
+  }
+}
